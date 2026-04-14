@@ -1,0 +1,73 @@
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+<div class="card__index">{{番号}}</div>
+
+<div class="card__header">
+  <div class="card__term">
+    <span id="copyTarget" class="card__term-text">{{語彙}}</span>
+  </div>
+  <span class="card__tts" style="display:none;">
+    {{tts en_US voices=Apple_Samantha speed=1.0:語彙}}
+  </span>
+</div>
+
+{{#品詞}}
+  <div class="card__pos">
+    <span class="card__pos-tag">{{品詞}}</span>
+    {{#品詞2}}
+      <span class="card__pos-tag">{{品詞2}}</span>
+    {{/品詞2}}
+  </div>
+{{/品詞}}
+
+<div class="card__examples">
+  {{#例文}}
+    <div class="card__example">
+      <div class="card__example-text">{{例文}}</div>
+    </div>
+  {{/例文}}
+</div>
+
+<div class="card__actions">
+  <a href="#" class="card__action" onclick="copyToClipboard(event, this)" aria-label="Copy">
+    <span class="material-symbols-outlined">content_copy</span>
+  </a>
+
+  <a href="mkdictionaries:///?text={{text:語彙}}" class="card__action" onclick="handleLinkClick(event, this)" aria-label="Dictionary">
+    <span class="material-symbols-outlined">book_3</span>
+  </a>
+
+  <a href="https://www.google.com/search?q={{text:語彙}}+語呂合わせ" class="card__action" target="_blank" rel="noopener noreferrer" onclick="handleLinkClick(event, this)" aria-label="Mnemonic search">
+    <span class="material-symbols-outlined">explore</span>
+  </a>
+
+  <a href="https://www.etymonline.com/search?q={{text:語彙}}" class="card__action" target="_blank" rel="noopener noreferrer" onclick="handleLinkClick(event, this)" aria-label="Etymonline">
+    <span class="material-symbols-outlined">history_edu</span>
+  </a>
+</div>
+
+<script>
+function copyToClipboard(e, link) {
+  e.preventDefault();
+  const target = document.getElementById("copyTarget");
+  const text = (target ? target.innerText : "").trim();
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  document.body.appendChild(temp);
+  temp.select();
+  document.execCommand("copy");
+  document.body.removeChild(temp);
+  changeIconOnClick(link, "check");
+}
+
+function changeIconOnClick(link, newIcon) {
+  const icon = link.querySelector(".material-symbols-outlined");
+  const originalIcon = icon.innerText;
+  icon.innerText = newIcon;
+  setTimeout(() => icon.innerText = originalIcon, 1000);
+}
+
+function handleLinkClick(event, link) {
+  changeIconOnClick(link, "open_in_new");
+}
+</script>

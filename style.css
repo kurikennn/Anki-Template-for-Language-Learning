@@ -1,0 +1,133 @@
+.card {
+  font-family: arial;
+  font-size: 20px;
+  text-align: left;
+  position: relative;
+  padding-bottom: 64px;
+}
+
+.card__index {
+  color: gray;
+  font-size: 14px;
+}
+.nightMode .card__index { color: silver; }
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card__term {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.card__term-text {
+  font-size: 26px;
+}
+
+.card__pos {
+  margin-top: 10px;
+}
+
+.card__pos-tag {
+  font-size: 16px;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 2px 2px;
+}
+
+.card__examples {
+  margin-top: 20px;
+}
+
+.card__example {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.card__meaning {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.card__meaning-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.card__meaning-text {
+  font-size: 18px;
+}
+
+.card__example-text {
+  position: relative;
+  padding-left: 1em;
+  margin-bottom: 0.3em;
+  font-size: 17px;
+}
+
+.card__example-text::before {
+  content: "▸";
+  position: absolute;
+  left: 0em;
+}
+
+.card__translation {
+  padding-left: 1em;
+  font-size: 17px;
+}
+
+.card__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 15px;
+  color: black;
+  position: relative;
+  padding-left: 1.6em;
+}
+.nightMode .card__note { color: white; }
+
+.card__note::before {
+  font-family: 'Material Symbols Outlined';
+  font-size: 18px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: gray;
+  content: "info";
+}
+.nightMode .card__note::before { color: silver; }
+
+.card__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.card__actions {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.card__actions .material-symbols-outlined {
+  font-size: 22px;
+  line-height: 1;
+  color: currentColor;
+}
